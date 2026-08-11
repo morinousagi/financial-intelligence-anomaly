@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+.streamlit/secrets.toml
+
+models/*.joblib
+outputs/*.csv
+outputs/*.json
+outputs/*.txt
+
+# Keep the synthetic source dataset if desired.
+# data/synthetic_transactions.csv
