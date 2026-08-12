@@ -1,8 +1,13 @@
 import pandas as pd
 
+import sys
+from pathlib import Path
+root_path = Path(__file__).resolve().parent.parent
+sys.path.append(str(root_path))
 from src.generate_data import generate_transactions
 from src.features import build_features
 from src.score_transactions import add_scores
+
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
