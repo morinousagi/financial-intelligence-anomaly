@@ -2,6 +2,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
+import sys
+from pathlib import Path
+
+root_path = Path(__file__).resolve().parent.parent
+sys.path.append(str(root_path))
 from config import MODEL_DIR, OUTPUT_DIR
 from src.features import NUMERIC_FEATURES
 

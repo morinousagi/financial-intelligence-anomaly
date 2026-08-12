@@ -3,6 +3,13 @@ import pandas as pd
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
+import sys
+from pathlib import Path
+
+# Calculate the root path (2 levels up from this file) for config.py
+root_path = Path(__file__).resolve().parent.parent
+sys.path.append(str(root_path))
+
 from config import MODEL_DIR, OUTPUT_DIR, RANDOM_STATE, TRANSACTION_FILE
 from src.features import NUMERIC_FEATURES, build_features
 
