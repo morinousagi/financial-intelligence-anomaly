@@ -13,8 +13,8 @@ st.set_page_config(
 
 st.title("🔎 Financial Intelligence — AI Anomaly Triage")
 st.caption(
-    "Synthetic-data demonstration: transaction behaviour → anomaly detection → "
-    "risk score → analyst narrative"
+    "Synthetic-data Demonstration: transaction behaviour → anomaly detection → "
+    "risk priority score → analyst narrative"
 )
 
 @st.cache_data
