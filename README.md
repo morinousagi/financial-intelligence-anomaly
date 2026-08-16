@@ -1,14 +1,9 @@
 # Financial Intelligence Anomaly Detection 
-
-**>> Repo Status: Incomplete - validation-in-progress <<**
-
-...
-
 This project was developed using prompt engineering techniques with **ChatGPT**.
 
 A demonstration of an **AI-assisted financial intelligence workflow**:
 
-**Synthetic transactions → feature engineering → ML anomaly detection → risk score → LLM-assisted analyst narrative → Streamlit dashboard**
+**Synthetic transactions → feature engineering → ML anomaly detection → risk score → LLM-assisted analyst narrative → UI dashboard**
 
 > This project uses fully synthetic data and is intended for technical demonstration only. It is not a real AML/compliance system and does not make legal or investigative determinations.
 
@@ -20,8 +15,7 @@ A demonstration of an **AI-assisted financial intelligence workflow**:
 - Explainable risk scoring
 - Analyst-oriented case prioritization
 - LLM-assisted narrative generation from structured evidence
-- Streamlit UI for investigation triage
-- Reproducible Python pipeline suitable for GitHub/Hugging Face deployment
+- UI for investigation triage
 
 The ML model does **not** decide that a transaction is criminal or that a customer is guilty.
 
@@ -44,7 +38,7 @@ Structured evidence
         |
 LLM analyst narrative
         |
-Streamlit dashboard
+UI dashboard
 ```
 
 ## Project structure
@@ -193,20 +187,7 @@ python src/score_transactions.py
 streamlit run app.py
 ```
 
-Open the local URL shown by Streamlit.
-
-
-
-## Demo flow
-
-1. Open the dashboard.
-2. Show the risk distribution.
-3. Select a high-risk transaction/customer.
-4. Show the evidence behind the score.
-5. Generate the analyst narrative.
-6. Explain that the LLM is grounded only in structured evidence produced by the pipeline.
-
-## Limitations and future work
+## Limitations and potential enhancements
 
 - Synthetic data is not representative of real financial crime patterns.
 - Isolation Forest is an unsupervised prioritization model, not a fraud/AML classifier.
@@ -216,34 +197,16 @@ Open the local URL shown by Streamlit.
 - Entity resolution could link accounts, companies, devices and counterparties.
 - Production systems would require governance, auditability, access controls, validation, monitoring and human review.
 
+## Demo app UI
 
-## Optional LLM configuration
+1. Open the dashboard.
+2. Show the risk distribution.
+3. Select a high-risk transaction/customer.
+4. Show the evidence behind the score.
+5. Generate the analyst narrative.
+6. Explain that the LLM is grounded only in structured evidence produced by the pipeline.
 
-The application works without an LLM by using a deterministic fallback narrative.
-
-To enable an LLM through the Hugging Face Inference API, set:
-
-```text
-HF_TOKEN=your_token
-HF_MODEL=Qwen/Qwen2.5-0.5B-Instruct
-```
-
-Do **not** commit API tokens to GitHub.
-
-Windows PowerShell:
-
-```powershell
-$env:HF_TOKEN="your_token"
-$env:HF_MODEL="Qwen/Qwen2.5-0.5B-Instruct"
-streamlit run app.py
-```
-
-Linux/macOS:
-
-```bash
-export HF_TOKEN="your_token"
-export HF_MODEL="Qwen/Qwen2.5-0.5B-Instruct"
-streamlit run app.py
-```
-
-The exact availability of hosted models/providers can change. If the configured model is unavailable, the application falls back to the deterministic narrative.
+- **Streamlit**
+![alt text](Streamlit-ui1.png)
+![alt text](Streamlit-ui2.png)
+![alt text](Streamlit-ui3.png)
